@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Quiz</h1>
+      <div id="progress">Question 1/10</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="quiz-container" role="main" aria-live="polite">
+      <h2 id="question">Question text</h2>
+      <div id="options" class="options"></div>
+
+      <button id="nextBtn">Submit</button>
+
+      <div class="result" id="result"></div>
+    </div>
+  </main>
+
+  <script>
+    const quizData = [
+      { question: "What is the capital of France?", options: ["Berlin", "Madrid", "Paris", "Rome"], answer: 2 },
+      { question: "Which planet is known as the Red Planet?", options: ["Earth", "Mars", "Jupiter", "Venus"], answer: 1 },
+      { question: "Who wrote 'Hamlet'?", options: ["Charles Dickens", "William Shakespeare", "Leo Tolstoy", "Mark Twain"], answer: 1 },
+      { question: "What is the largest mammal?", options: ["Elephant", "Blue Whale", "Giraffe", "Rhino"], answer: 1 },
+      { question: "Which gas do plants absorb?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Helium"], answer: 1 },
+      { question: "How many continents are there?", options: ["5", "6", "7", "8"], answer: 2 },
+      { question: "Which is the fastest land animal?", options: ["Lion", "Cheetah", "Horse", "Tiger"], answer: 1 },
+      { question: "What is H2O commonly known as?", options: ["Salt", "Water", "Hydrogen", "Oxygen"], answer: 1 },
+      { question: "Which is the smallest prime number?", options: ["0", "1", "2", "3"], answer: 2 },
+      { question: "Which ocean is the largest?", options: ["Atlantic", "Indian", "Pacific", "Arctic"], answer: 2 }
+    ];
+
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const nextBtn = document.getElementById('nextBtn');
+    const resultEl = document.getElementById('result');
+    const progressEl = document.getElementById('progress');
+
+    let currentQ = 0;
+    let score = 0;
+    let selectedIndex = null;
+    let answered = false; // whether feedback (correct/wrong) was shown
+
+    function updateProgress() {
+      progressEl.textContent = `Question ${currentQ + 1}/${quizData.length}`;
+    }
+
+    function loadQuestion() {
+      const q = quizData[currentQ];
+      questionEl.textContent = `${currentQ + 1}. ${q.question}`;
+      optionsEl.innerHTML = '';
+      selectedIndex = null;
+      answered = false;
+      resultEl.textContent = '';
+      nextBtn.textContent = 'Submit';
+      updateProgress();
+
+      q.options.forEach((optText, i) => {
+        const opt = document.createElement('div');
+        opt.className = 'option';
+        opt.dataset.index = i;
+        opt.tabIndex = 0;
+        opt.innerHTML = `<span class="opt-text">${optText}</span>`;
+        // click handler
+        opt.addEventListener('click', () => {
+          if (answered) return; // can't change after feedback
+          selectedIndex = i;
+          document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+          opt.classList.add('selected');
+        });
+        // keyboard support
+        opt.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            opt.click();
+          }
+        });
+        optionsEl.appendChild(opt);
+      });
+    }
+
+    nextBtn.addEventListener('click', () => {
+      const q = quizData[currentQ];
+
+      // If feedback not shown yet -> check & highlight
+      if (!answered) {
+        if (selectedIndex === null) {
+          alert('Please select an option!');
+          return;
+        }
+
+        // highlight correct and wrong
+        const all = Array.from(document.querySelectorAll('.option'));
+        all.forEach((el, idx) => {
+          el.classList.remove('correct', 'wrong', 'selected');
+          if (idx === q.answer) el.classList.add('correct');
+          if (idx === selectedIndex && idx !== q.answer) el.classList.add('wrong');
+        });
+
+        // update score
+        if (selectedIndex === q.answer) score++;
+
+        answered = true;
+        nextBtn.textContent = (currentQ === quizData.length - 1) ? 'Finish' : 'Next';
+        return;
+      }
+
+      // If feedback already shown -> go to next question
+      currentQ++;
+      if (currentQ < quizData.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      optionsEl.innerHTML = '';
+      questionEl.textContent = 'Quiz Finished!';
+      nextBtn.style.display = 'none';
+      updateProgress();
+
+      let feedback = '';
+      if (score === quizData.length) feedback = 'Excellent! Perfect score!';
+      else if (score >= 7) feedback = 'Great job!';
+      else if (score >= 4) feedback = 'Not bad, keep practicing!';
+      else feedback = 'Better luck next time!';
+
+      resultEl.textContent = `Your Score: ${score}/${quizData.length} — ${feedback}`;
+
+      // Add a restart button
+      const restart = document.createElement('button');
+      restart.textContent = 'Restart Quiz';
+      restart.className = 'restart';
+      restart.addEventListener('click', () => {
+        currentQ = 0; score = 0; nextBtn.style.display = 'inline-block';
+        loadQuestion();
+      });
+      resultEl.appendChild(document.createElement('div')).style.height = '10px';
+      resultEl.appendChild(restart);
+    }
+
+    // initialize
+    loadQuestion();
+  </script>
+</body>
+</html>

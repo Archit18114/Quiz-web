@@ -1,0 +1,160 @@
+:root {
+  --header-h: 64px;
+  --bg-color: #f4f6f8;
+  --card-bg: #ffffff;
+  --primary: #2563eb;
+  --primary-hover: #1e4fc6;
+  --text-dark: #1f2937;
+  --text-light: #6b7280;
+  --green: #22c55e;
+  --red: #ef4444;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Top bar */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-h);
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  z-index: 100;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 800px;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+#progress {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+/* Main */
+.main {
+  margin-top: var(--header-h);
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px;
+  width: 100%;
+}
+
+/* Quiz card */
+.quiz-container {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card-bg);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+#question {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+/* Options */
+.options {
+  margin-bottom: 16px;
+}
+
+.option {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border 0.2s;
+}
+
+.option:hover {
+  background: #f3f4f6;
+}
+
+.option.selected {
+  border-color: var(--primary);
+  background: #eff6ff;
+}
+
+.option.correct {
+  border-color: var(--green);
+  background: #ecfdf5;
+}
+
+.option.wrong {
+  border-color: var(--red);
+  background: #fef2f2;
+}
+
+.opt-text {
+  font-size: 15px;
+  color: var(--text-dark);
+}
+
+/* Buttons */
+#nextBtn,
+.restart {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#nextBtn:hover,
+.restart:hover {
+  background: var(--primary-hover);
+}
+
+/* Result */
+.result {
+  margin-top: 16px;
+  font-weight: 500;
+  color: var(--text-dark);
+  text-align: center;
+}
